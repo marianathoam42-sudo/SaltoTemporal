@@ -67,21 +67,27 @@ git push                              # 5. envia para o GitHub
 
 ### Controles
 - **A / D** ou **setas**: mover a nave
-- **R** ou **Enter**: jogar de novo depois de perder
+- **W** ou **seta para cima**: atirar (destrói meteoros)
+- **Espaço**: teleporte (a nave some e reaparece depois do próximo muro; recarga de 3 s)
+- **Enter**: começar no menu; **R** ou **Enter**: jogar de novo depois de perder
 
 ### O que já existe (base)
 - Nave que anda só para os lados (`NaveController.cs`)
 - Muros de meteoros com uma fresta aleatória descendo sem parar (`GeradorDeMuros.cs`)
 - Cristais na fresta, +1 ponto (`Cristal.cs`)
 - Morte ao bater em meteoro ou parede, e reinício (`GameManager.cs`)
+- Tiro que destrói meteoros (`Tiro.cs`, Mari)
+- Muros fechados (meteoros avermelhados): só passa atirando ou teleportando
+- Música espacial com volume no menu (`MusicaDeFundo.cs`)
 
 ### O que falta (para o grupo)
-- [ ] Teleporte (dash) na barra de espaço, com recarga
+- [x] Teleporte na barra de espaço, com recarga (Pedro)
 - [ ] Dificuldade aumentando (velocidade e fresta menor)
-- [ ] Recorde salvo (`PlayerPrefs`)
+- [x] Recorde salvo (`PlayerPrefs`)
 - [ ] Alienígenas, fundo de estrelas, sons
-- [ ] Menu inicial e tela de Game Over
+- [x] Menu inicial e tela de Game Over
 - [ ] Controle por toque no celular (em `Entrada.cs`)
 
 ### Créditos
-Imagens: *Space Shooter Redux* por Kenney (www.kenney.nl), licença CC0.
+Imagens: *Space Shooter Redux* por Kenney (www.kenney.nl), licença CC0. O cristal vermelho foi desenhado por código para o projeto.
+Música: *Space Music: Out There* por yd (opengameart.org/content/space-music-out-there), licença CC0.

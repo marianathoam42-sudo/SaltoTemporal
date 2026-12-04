@@ -35,3 +35,7 @@ sysinfo.txt
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Backup que a Unity cria quando fecha sem salvar
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta

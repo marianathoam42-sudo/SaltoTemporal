@@ -1,0 +1,4 @@
+Musica: "Space Music: Out There" por yd
+Fonte: https://opengameart.org/content/space-music-out-there
+Licenca: CC0 (dominio publico, nao precisa dar credito, mas damos mesmo assim)
+Arquivo no projeto: Assets/Resources/MusicaEspacial.ogg

@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// Bala da nave (feita pela Mari). Sobe reto e destrói o meteoro que acertar.
+/// A nave cria a bala em NaveController.Atirar().
+/// </summary>
 public class Tiro : MonoBehaviour
 {
     public float velocidade = 12f;
@@ -19,8 +23,12 @@ public class Tiro : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D outro)
     {
-        // Verifica se acertou um meteoro (pelo script Obstaculo ou pela Tag)
-        if (outro.GetComponent<Obstaculo>() != null || outro.CompareTag("Meteoro"))
+        // Só meteoros dos muros (que descem). As paredes laterais também são Obstaculo,
+        // mas não podem ser destruídas.
+        bool ehMeteoro = outro.GetComponent<Obstaculo>() != null
+                      && outro.GetComponentInParent<DescerNaTela>() != null;
+
+        if (ehMeteoro)
         {
             Destroy(outro.gameObject); // Destrói o meteoro
             Destroy(gameObject);       // Destrói o tiro

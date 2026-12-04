@@ -22,6 +22,28 @@ public static class Entrada
 #endif
     }
 
+    /// <summary>Atirar: W ou seta para cima (segurar dispara sem parar, respeitando a recarga).</summary>
+    public static bool Atirar()
+    {
+#if ENABLE_INPUT_SYSTEM
+        var teclado = UnityEngine.InputSystem.Keyboard.current;
+        return teclado != null && (teclado.wKey.isPressed || teclado.upArrowKey.isPressed);
+#else
+        return Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
+#endif
+    }
+
+    /// <summary>Verdadeiro no quadro em que o jogador aperta Espaço (teleporte).</summary>
+    public static bool Teleporte()
+    {
+#if ENABLE_INPUT_SYSTEM
+        var teclado = UnityEngine.InputSystem.Keyboard.current;
+        return teclado != null && teclado.spaceKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.Space);
+#endif
+    }
+
     /// <summary>Verdadeiro no quadro em que o jogador aperta R ou Enter (para reiniciar).</summary>
     public static bool Reiniciar()
     {

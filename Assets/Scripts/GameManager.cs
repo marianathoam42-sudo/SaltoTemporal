@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Controla a partida: pontos, velocidade do cenário e fim de jogo.
-/// Existe um só na cena (GameManager.Instancia).
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -13,22 +12,39 @@ public class GameManager : MonoBehaviour
     public float velocidade = 3f;
 
     [Tooltip("Metade da largura da área de jogo. As paredes ficam em -limite e +limite.")]
-    public float limiteLateral = 3f;
+    public float limiteLateral = 4.5f;
 
     public int Pontos { get; private set; }
     public bool FimDeJogo { get; private set; }
 
+    /// <summary>Verdadeiro enquanto a partida está rolando (fora do menu e antes de perder).</summary>
+    public bool EmJogo => !FimDeJogo && (MenuManager.Instancia == null || MenuManager.Instancia.JogoIniciado);
+
     void Awake()
     {
         Instancia = this;
-        Time.timeScale = 1f;
+    }
+
+    void Start()
+    {
+        if (MenuManager.Instancia == null)
+            Debug.LogWarning("Menu não está na cena: abra a cena Jogo e clique em 'Salto Temporal > Adicionar Menu e UI na Cena'.");
     }
 
     void Update()
     {
         if (FimDeJogo && Entrada.Reiniciar())
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            if (MenuManager.Instancia != null)
+            {
+                MenuManager.Instancia.ReiniciarDireto();
+            }
+            else
+            {
+                // Sem menu na cena: reinicia do jeito antigo.
+                Time.timeScale = 1f;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
         }
     }
 
@@ -42,28 +58,9 @@ public class GameManager : MonoBehaviour
     {
         if (FimDeJogo) return;
         FimDeJogo = true;
-        Time.timeScale = 0f; // congela tudo
-        // TODO (grupo): salvar recorde, tocar som de explosão, mostrar tela de Game Over.
-    }
+        Time.timeScale = 0f;
 
-    // Interface provisória feita com OnGUI. O grupo pode trocar por um Canvas com TextMeshPro.
-    void OnGUI()
-    {
-        var estilo = new GUIStyle(GUI.skin.label)
-        {
-            fontSize = Mathf.RoundToInt(Screen.height * 0.05f),
-            alignment = TextAnchor.UpperCenter,
-            fontStyle = FontStyle.Bold
-        };
-        estilo.normal.textColor = Color.white;
-
-        GUI.Label(new Rect(0, 10, Screen.width, Screen.height * 0.1f), "Cristais: " + Pontos, estilo);
-
-        if (FimDeJogo)
-        {
-            estilo.alignment = TextAnchor.MiddleCenter;
-            GUI.Label(new Rect(0, 0, Screen.width, Screen.height),
-                "FIM DE JOGO\n" + Pontos + " cristais\n\nAperte R para jogar de novo", estilo);
-        }
+        if (MenuManager.Instancia != null)
+            MenuManager.Instancia.ExibirGameOver(Pontos);
     }
 }
